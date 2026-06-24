@@ -1,0 +1,686 @@
+     <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Digital - Andi Aldi Reskky</title>
+    <style>
+        :root {
+            --bg-main: #020205;
+            --bg-surface: rgba(10, 10, 25, 0.8);
+            --bg-card: rgba(18, 18, 38, 0.6);
+            --neon-cyan: #00f2fe;
+            --neon-magenta: #ff007f;
+            --neon-purple: #7f00ff;
+            --neon-emerald: #00ff87;
+            --neon-amber: #f9d423;
+            --text-title: #ffffff;
+            --text-body: #94a3b8;
+            --radius-super: 30px;
+            --radius-sub: 18px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Smooth Entry Animation */
+        @keyframes introLayout {
+            0% { opacity: 0; transform: scale(0.95) translateY(30px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-body);
+            line-height: 1.6;
+            padding: 24px 14px;
+            overflow-x: hidden;
+            position: relative;
+            animation: introLayout 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Aurora Fluid Neon Background Animation */
+        @keyframes auroraGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%; left: -50%;
+            width: 200vw; height: 200vh;
+            background: radial-gradient(circle at 30% 30%, rgba(0, 242, 254, 0.15), transparent 40%),
+                        radial-gradient(circle at 70% 60%, rgba(255, 0, 127, 0.15), transparent 45%),
+                        radial-gradient(circle at 50% 20%, rgba(127, 0, 255, 0.12), transparent 40%),
+                        radial-gradient(circle at 80% 20%, rgba(0, 255, 135, 0.1), transparent 35%);
+            background-size: 200% 200%;
+            z-index: -1;
+            pointer-events: none;
+            animation: auroraGlow 15s ease infinite;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding-bottom: 60px;
+        }
+
+        /* --- HEADER SECTION --- */
+        header {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        /* Cyber Badge Floating & Gradient Bounce */
+        @keyframes floatingBadge {
+            0%, 100% { transform: translateY(0) scale(1); filter: brightness(1); }
+            50% { transform: translateY(-6px) scale(1.03); filter: brightness(1.2); box-shadow: 0 8px 25px rgba(0, 242, 254, 0.4); }
+        }
+
+        .cyber-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, rgba(0, 242, 254, 0.2), rgba(255, 0, 127, 0.2));
+            border: 2px solid var(--neon-cyan);
+            color: #ffffff;
+            padding: 8px 22px;
+            border-radius: var(--radius-super);
+            font-size: 0.75rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+            animation: floatingBadge 4s ease-in-out infinite;
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        /* Text Fluid Rainbow Wave */
+        @keyframes textRainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        h1 {
+            font-size: 2.6rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+            background: linear-gradient(90deg, #ffffff, var(--neon-cyan), var(--neon-magenta), #ffffff);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textRainbow 5s linear infinite;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 28px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        /* --- FINANSIAL WIDGET DENGAN CIRKUIT NEON MENGALIR --- */
+        .revenue-widget {
+            position: relative;
+            background: rgba(5, 5, 15, 0.9);
+            border-radius: var(--radius-super);
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* Border Gradasi Mengalir Murni CSS */
+        .revenue-widget::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: conic-gradient(var(--neon-cyan), var(--neon-magenta), var(--neon-emerald), var(--neon-purple), var(--neon-cyan));
+            animation: borderRotate 4s linear infinite;
+            z-index: -2;
+        }
+
+        .revenue-widget::after {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            background: #090914;
+            border-radius: calc(var(--radius-super) - 3px);
+            z-index: -1;
+        }
+
+        @keyframes borderRotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        .widget-label h3 {
+            font-size: 0.95rem;
+            color: var(--text-title);
+            margin-bottom: 4px;
+            text-align: left;
+            font-weight: 800;
+        }
+
+        .widget-label p {
+            font-size: 0.75rem;
+            color: #64748b;
+            text-align: left;
+        }
+
+        /* Glowing Pulse Uang */
+        @keyframes moneyGlow {
+            0%, 100% { text-shadow: 0 0 10px rgba(0, 255, 135, 0.6), 0 0 20px rgba(0, 255, 135, 0.2); transform: scale(1); }
+            50% { text-shadow: 0 0 25px rgba(0, 255, 135, 1), 0 0 40px rgba(0, 255, 135, 0.4); transform: scale(1.03); }
+        }
+
+        .widget-amount {
+            font-size: 1.65rem;
+            font-weight: 900;
+            color: var(--neon-emerald);
+            animation: moneyGlow 2.5s infinite ease-in-out;
+        }
+
+        /* --- INTERACTIVE ACTION TOGGLES --- */
+        .toggle-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 26px;
+        }
+
+        .action-toggle {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(20, 20, 45, 0.8) 0%, rgba(10, 10, 25, 0.95) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-super);
+            padding: 20px 24px;
+            color: var(--text-title);
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .action-toggle:hover {
+            transform: translateY(-6px) scale(1.02);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .action-toggle:active {
+            transform: scale(0.96);
+        }
+
+        .toggle-title {
+            font-size: 0.9rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .toggle-desc {
+            font-size: 0.75rem;
+            color: var(--text-body);
+        }
+
+        .toggle-ai { border-bottom: 5px solid var(--neon-purple); }
+        .toggle-ai:hover { 
+            background: linear-gradient(135deg, rgba(127, 0, 255, 0.25), rgba(10, 10, 25, 0.95));
+            box-shadow: 0 15px 35px rgba(127, 0, 255, 0.4); 
+        }
+        .toggle-ai .toggle-title { color: #d6b4ff; }
+        
+        .toggle-store { border-bottom: 5px solid var(--neon-amber); }
+        .toggle-store:hover { 
+            background: linear-gradient(135deg, rgba(249, 212, 35, 0.2), rgba(10, 10, 25, 0.95));
+            box-shadow: 0 15px 35px rgba(249, 212, 35, 0.35); 
+        }
+        .toggle-store .toggle-title { color: #fff3b4; }
+
+        /* --- LAYOUT STRUCTURE --- */
+        section {
+            margin-top: 48px;
+        }
+
+        .section-headline {
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: var(--text-title);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .section-headline::after {
+            content: '';
+            flex: 1;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta), transparent);
+            border-radius: 10px;
+        }
+
+        /* --- CARDS & NEON GLOW CURVES --- */
+        .profile-box {
+            background: rgba(10, 10, 25, 0.75);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-super);
+            padding: 26px;
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            text-align: left;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .profile-box::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius-super);
+            padding: 1.5px;
+            background: linear-gradient(135deg, var(--neon-cyan), transparent, var(--neon-magenta));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .item-card {
+            background: rgba(18, 18, 38, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--radius-super);
+            padding: 26px;
+            position: relative;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .item-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            background: rgba(22, 22, 48, 0.85);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .item-card h4 {
+            font-size: 1.1rem;
+            color: var(--text-title);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .item-card p {
+            font-size: 0.88rem;
+            color: var(--text-body);
+            text-align: left;
+            line-height: 1.7;
+        }
+
+        /* Super Curved Card Borders with Floating Shadows */
+        .card-cyan { border-left: 7px solid var(--neon-cyan); border-radius: var(--radius-sub) var(--radius-super) var(--radius-super) var(--radius-sub); }
+        .card-cyan:hover { box-shadow: 0 20px 40px rgba(0, 242, 254, 0.3); }
+        
+        .card-blue { border-left: 7px solid #4facfe; border-radius: var(--radius-sub) var(--radius-super) var(--radius-super) var(--radius-sub); }
+        .card-blue:hover { box-shadow: 0 20px 40px rgba(79, 172, 254, 0.3); }
+
+        .card-purple { border-left: 7px solid var(--neon-purple); border-radius: var(--radius-sub) var(--radius-super) var(--radius-super) var(--radius-sub); }
+        .card-purple:hover { box-shadow: 0 20px 40px rgba(127, 0, 255, 0.3); }
+
+        .card-emerald { border-left: 7px solid var(--neon-emerald); border-radius: var(--radius-sub) var(--radius-super) var(--radius-super) var(--radius-sub); }
+        .card-emerald:hover { box-shadow: 0 20px 40px rgba(0, 255, 135, 0.3); }
+
+        @keyframes pulseIndicator {
+            0% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.4); filter: brightness(1.5); }
+            100% { transform: scale(1); filter: brightness(1); }
+        }
+
+        .icon-indicator {
+            width: 10px;
+            height: 10px;
+            background: currentColor;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 12px currentColor;
+            animation: pulseIndicator 2s infinite ease-in-out;
+        }
+
+        /* --- MPLB NEON NODE --- */
+        .mplb-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .mplb-node {
+            background: rgba(10, 10, 25, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-super);
+            padding: 24px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .mplb-node:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 15px 35px rgba(0, 242, 254, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .mplb-node h5 {
+            font-size: 1rem;
+            color: var(--text-title);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mplb-node h5::before {
+            content: 'STUDY';
+            font-size: 0.65rem;
+            background: linear-gradient(135deg, var(--neon-cyan) 0%, #4facfe 100%);
+            color: #020205;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 900;
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .mplb-node p {
+            font-size: 0.88rem;
+            color: var(--text-body);
+            text-align: left;
+            line-height: 1.7;
+        }
+
+        /* --- INTERACTIVE MODAL FRAME (POPUP) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(2, 2, 5, 0.9);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-frame {
+            background: linear-gradient(135deg, #0a0a1a 0%, #12122d 100%);
+            border: 2px solid var(--neon-amber);
+            border-radius: var(--radius-super);
+            padding: 32px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(249, 212, 35, 0.3);
+            transform: scale(0.8) cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal-overlay.active .modal-frame {
+            transform: scale(1);
+        }
+
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--text-title);
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 15px var(--neon-amber);
+        }
+
+        .modal-desc {
+            font-size: 0.9rem;
+            color: var(--text-body);
+            line-height: 1.7;
+            margin-bottom: 26px;
+            text-align: left;
+        }
+
+        .modal-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--neon-amber) 0%, #f39c12 100%);
+            border: none;
+            color: #020205;
+            padding: 14px 40px;
+            border-radius: var(--radius-super);
+            font-size: 0.9rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(249, 212, 35, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn:hover {
+            transform: scale(1.06) translateY(-2px);
+            box-shadow: 0 15px 35px rgba(249, 212, 35, 0.6);
+        }
+
+        .modal-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* --- COMPACT FOOTER --- */
+        footer {
+            text-align: center;
+            padding-top: 60px;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" src="1.mp3" loop preload="auto"></audio>
+
+    <div class="container">
+
+        <header>
+            <div class="cyber-badge">Berkas Kompetensi Eksklusif</div>
+            <h1>ANDI ALDI RESKKY</h1>
+            <div class="subtitle">Manajemen Perkantoran dan Layanan Bisnis</div>
+            
+            <div class="revenue-widget">
+                <div class="widget-label">
+                    <h3>Total Akumulasi Finansial</h3>
+                    <p>Total perputaran kas bruto dari operasional digital.</p>
+                </div>
+                <div class="widget-amount">Rp5.000.000++</div>
+            </div>
+
+            <div class="toggle-container">
+                <a href="https://webstoreigs.github.io/AI-GASIMA_CORE/" target="_blank" class="action-toggle toggle-ai">
+                    <span class="toggle-title">Klik untuk melihat AI Ikiy</span>
+                    <span class="toggle-desc">Akses pusat kendali kecerdasan buatan AI-Gasima Core</span>
+                </a>
+                
+                <div class="action-toggle toggle-store" id="triggerStoreBtn">
+                    <span class="toggle-title">Klik untuk melihat produk Ikiy</span>
+                    <span class="toggle-desc">Menampilkan katalog produk digital dan etalase interaktif</span>
+                </div>
+            </div>
+        </header>
+
+        <section>
+            <h2 class="section-headline">Ringkasan Eksekutif</h2>
+            <div class="profile-box">
+                Saya adalah seorang praktisi wirausaha mandiri yang memfokuskan seluruh kompetensi pada optimalisasi instrumen digital guna menghasilkan konversi finansial konkret dan terukur. Prinsip dasar saya bertumpu pada efisiensi sistem kerja operasional untuk mencapai kemandirian finansial penuh tanpa membebankan anggaran orang tua. Secara akumulatif, lini aktivitas niaga digital yang saya kelola telah membukukan nilai pendapatan bruto sebesar Rp5.000.000,- lebih, mengutamakan performa riil di lapangan serta penyediaan produk siap pakai tanpa janji manis.
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-headline">Portofolio Operasional</h2>
+            <div class="stack">
+                
+                <div class="item-card card-cyan">
+                    <h4 style="color: var(--neon-cyan);"><span class="icon-indicator"></span> Jasa Suntik Media Sosial SMM Store</h4>
+                    <p>Menangkap peluang komersial tinggi dari kebutuhan toko online dan akun personal yang ingin meningkatkan popularitas media sosial mereka secara instan demi membangun kepercayaan konsumen. Saya menyediakan layanan penambahan jumlah views, likes, dan followers. Eksekusi dijalankan melalui integrasi jalur distribusi langsung untuk memastikan kecepatan transaksi maksimal dengan penawaran harga termurah yang kompetitif di pasar.</p>
+                </div>
+
+                <div class="item-card card-blue">
+                    <h4 style="color: #4facfe;"><span class="icon-indicator"></span> Infrastruktur Toko Online Siap Pakai</h4>
+                    <p>Melakukan kurasi dan analisis langsung terhadap store lokal yang memiliki aktivitas penjualan padat di media sosial namun belum memiliki website resmi. Saya menginisiasi produksi arsitektur website fungsional utuh berbasis kecerdasan buatan terlebih dahulu, kemudian langsung menawarkan produk yang sudah jadi dan siap pakai tersebut kepada pemilik toko. Strategi ini memotong rantai birokrasi proposal, mematangkan visual produk, dan mengeliminasi keraguan tanpa janji manis.</p>
+                </div>
+
+                <div class="item-card card-purple">
+                    <h4 style="color: var(--neon-purple);"><span class="icon-indicator"></span> Arsitektur Dunia Virtual Global</h4>
+                    <p>Menyerap tingginya permintaan pembuatan map kustom berskala global pada platform digital Roblox dengan mematahkan stigma ketergantungan perangkat komputer berspesifikasi tinggi. Melalui optimasi metode kerja, saya berhasil mengadaptasi seluruh proses produksi secara penuh hanya dengan menggunakan perangkat seluler smartphone, menekan biaya operasional secara drastis, serta meluncurkan produk komersial ekonomis bagi segmen pasar massal.</p>
+                </div>
+
+                <div class="item-card card-emerald">
+                    <h4 style="color: var(--neon-emerald);"><span class="icon-indicator"></span> Trading Online dan Valuta Asing Forex</h4>
+                    <p>Mendedikasikan waktu sejak tahun 2023 dalam mempelajari pergerakan grafik keuangan internasional dan mekanisme pasar uang global melalui trading forex. Pengelolaan beberapa akun transaksi aktif difokuskan pada pengujian akurasi formula indikator teknikal serta pembentukan disiplin manajemen risiko. Saya menerapkan kebijakan protektif ketat untuk memisahkan dana trading dari kas operasional unit store digital demi menjaga stabilitas kapital.</p>
+                </div>
+
+                <div class="item-card" style="border-left: 7px solid #64748b; border-radius: var(--radius-sub) var(--radius-super) var(--radius-super) var(--radius-sub);">
+                    <h4 style="color: #e2e8f0;"><span class="icon-indicator" style="color: #64748b;"></span> Manajemen Struktur Tim Kerja</h4>
+                    <p>Memiliki pengalaman praktis memimpin organisasi niaga digital skala mikro dengan pembagian fungsi kerja struktural yang jelas. Manajemen tim dibagi atas divisi produksi teknis selaku eksekutor produk dan divisi promosi pasar. Sistem kompensasi dikelola melalui asas bagi hasil persentase yaitu enam puluh persen tim teknis, dua puluh persen promosi, dan dua puluh persen kas internal operasional untuk mitigasi risiko internal manajemen sumber daya manusia.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-headline">Integrasi Kompetensi dan Proyeksi Makro</h2>
+            <div class="mplb-stack">
+                
+                <div class="mplb-node">
+                    <h5>Akselerasi Layanan Bisnis</h5>
+                    <p>Lini bisnis yang saya bangun, khususnya taktik penawaran langsung website toko online siap pakai, sangat bertumpu pada kualitas layanan, teknik komunikasi bisnis, komunikasi korporat, dan kemampuan negosiasi formal. Pilihan masuk ke jurusan MPLB ditargetkan untuk memperkuat standarisasi layanan pelanggan, manajemen administrasi, dan etika komunikasi profesional.</p>
+                </div>
+
+                <div class="mplb-node">
+                    <h5>Efisiensi Kerja Modern</h5>
+                    <p>Keilmuan Manajemen Perkantoran memberikan keselarasan penuh terhadap prinsip kerja personal saya yang mengutamakan ketertarikan pada tata kelola administrasi modern, pemanfaatan otomatisasi sistem digital dengan beban fisik minimal, serta orientasi kerja yang nyaman dengan standar kompensasi tinggi di industri.</p>
+                </div>
+
+                <div class="mplb-node" style="border-left: 5px solid var(--neon-amber); border-radius: var(--radius-sub) var(--radius-super) var(--radius-super) var(--radius-sub);">
+                    <h5 style="color: var(--neon-amber);">Fase Perkembangan dan Visi Bisnis Makro</h5>
+                    <p>Untuk saat ini, saya akan terus fokus bergerak mengembangkan seluruh potensi keahlian dan unit digital yang ada. Proyeksi jangka panjang pasca kelulusan sekolah dan setelah menempuh pengalaman kerja di korporasi, saya akan langsung terjun membangun sektor bisnis makro terintegrasi dengan potensi pendapatan yang jauh lebih tinggi. Rencana strategis ini mengombinasikan bekal keilmuan manajemen dari sekolah, pemahaman sistem manajerial dari tempat kerja sebelumnya, serta pengembangan bisnis berskala besar yang mengolaborasikan berbagai sektor usaha komersial secara simultan.</p>
+                </div>
+
+                <div class="mplb-node" style="border-left: 5px solid var(--neon-purple); border-radius: var(--radius-sub) var(--radius-super) var(--radius-super) var(--radius-sub);">
+                    <h5 style="color: var(--neon-purple);">Kontribusi Lapangan Kerja Nasional</h5>
+                    <p>Melalui pembangunan ekosistem bisnis makro tersebut, saya berkomitmen penuh untuk menjadi bagian nyata dari realisasi visi strategis Presiden dalam mewujudkan target sembilan belas juta lapangan pekerjaan baru. Fokus masa depan saya diformulasikan untuk melangkah maju sebagai penyedia lapangan pekerjaan (job creator) aktif, membuka ruang karier bagi banyak orang, sekaligus menyokong pertumbuhan ekonomi makro nasional secara masif.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <footer>
+            Dokumen Portofolio Formal Eksklusif 2026 | Andi Aldi Reskky
+        </footer>
+
+    </div>
+
+    <div class="modal-overlay" id="storeModal">
+        <div class="modal-frame">
+            <div class="modal-title">Analisis Pasar Sistem</div>
+            <div class="modal-desc">
+                Kami sedang menganalisis pasar atau sedang melihat produk-produk digital yang berpotensi naik. Ini adalah produk kami untuk sekarang yang nanti akan bertambah terus.
+            </div>
+            <button class="modal-btn" id="continueModalBtn">Lanjut</button>
+        </div>
+    </div>
+
+    <script>
+        const storeTrigger = document.getElementById('triggerStoreBtn');
+        const storeModal = document.getElementById('storeModal');
+        const continueBtn = document.getElementById('continueModalBtn');
+        const targetUrl = "https://webstoreigs.github.io/GASIMA-STORE/#etalase_sec";
+        const bgMusic = document.getElementById('bgMusic');
+
+        // Pemicu putar musik otomatis di background saat halaman dimuat awal
+        window.addEventListener('DOMContentLoaded', () => {
+            bgMusic.play().catch(() => {
+                console.log("Autoplay background aktif. Menunggu interaksi pertama layar.");
+            });
+        });
+
+        // KAPANPUN & DI MANAPUN LAYAR DIPENCET, MUSIK OTOMATIS LANGSUNG PLAY DI BELAKANG
+        const forcePlayMusic = () => {
+            if (bgMusic.paused) {
+                bgMusic.play();
+            }
+        };
+
+        window.addEventListener('click', forcePlayMusic);
+        window.addEventListener('touchstart', forcePlayMusic);
+        window.addEventListener('scroll', forcePlayMusic);
+
+        // Buka frame analisis saat tombol produk diklik
+        storeTrigger.addEventListener('click', (e) => {
+            e.stopPropagation(); // Mencegah bentrok dengan pemicu klik musik global
+            storeModal.classList.add('active');
+        });
+
+        // Redirect ke web store setelah menekan tombol lanjut
+        continueBtn.addEventListener('click', () => {
+            storeModal.classList.remove('active');
+            window.open(targetUrl, '_blank');
+        });
+
+        // Tutup otomatis jika area luar frame diklik
+        storeModal.addEventListener('click', (e) => {
+            if (e.target === storeModal) {
+                storeModal.classList.remove('active');
+            }
+        });
+    </script>
+
+</body>
+</html>
